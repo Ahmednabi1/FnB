@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - F&B Shop Premium Food & Beverages</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="page-products">
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">F&B Deluxe</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Products Hero Section -->
+    <section class="products-hero">
+        <div class="products-hero-content">
+            <h1>Premium Food & Beverages</h1>
+            <p>Discover our carefully curated selection of the finest artisanal products from around the world</p>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search products...">
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Category:</span>
+                <select class="filter-select" id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="vegetables">Fresh Vegetables</option>
+                    <option value="beverages">Premium Beverages</option>
+                    <option value="coffee">Artisan Coffee</option>
+                    <option value="bakery">Fresh Bakery</option>
+                    <option value="dairy">Dairy Products</option>
+                    <option value="organic">Organic Selection</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">Sort by:</span>
+                <select class="filter-select" id="sortFilter">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="newest">Newest</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="filters-container" style="padding-top: 1rem;">
+            <div class="filter-tags">
+                <span class="filter-tag active" data-filter="all">All Products</span>
+                <span class="filter-tag" data-filter="organic">Organic</span>
+                <span class="filter-tag" data-filter="premium">Premium</span>
+                <span class="filter-tag" data-filter="fresh">Fresh</span>
+                <span class="filter-tag" data-filter="sale">On Sale</span>
+                <span class="filter-tag" data-filter="new">New Arrivals</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Main Section -->
+    <main class="products-main">
+        <div class="products-container">
+            <div class="products-header">
+                <div class="products-count">
+                    Showing <span id="productsCount">24</span> of <span id="totalProducts">156</span> products
+                </div>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Product Cards -->
+                <div class="product-card" data-category="vegetables" data-tags="organic fresh">
+                    <div class="product-image" style="background-image: url('assets/images/fresh-veg.png')">
+                        <div class="product-badges">
+                            <span class="product-badge">Organic</span>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn" title="Quick View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="quick-btn" title="Compare">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Fresh Vegetables</div>
+                        <h3>Organic Farm Vegetables Mix</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">(48 reviews)</span>
+                        </div>
+                        <p class="product-description">Fresh, locally-sourced organic vegetables picked at peak ripeness. Perfect blend of seasonal vegetables for healthy meals.</p>
+                        <div class="product-price-section">
+                            <div class="product-price">
+                                <span class="current-price">$29.99</span>
+                                <span class="original-price">$34.99</span>
+                            </div>
+                            <span class="discount">15% OFF</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="coffee" data-tags="premium">
+                    <div class="product-image" style="background-image: url('assets/images/coffee.png')">
+                        <div class="product-badges">
+                            <span class="product-badge">Premium</span>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn" title="Quick View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="quick-btn" title="Compare">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Artisan Coffee</div>
+                        <h3>Single Origin Ethiopian Blend</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-text">(92 reviews)</span>
+                        </div>
+                        <p class="product-description">Rich, full-bodied coffee with notes of chocolate and berries. Expertly roasted to bring out the unique characteristics of Ethiopian beans.</p>
+                        <div class="product-price-section">
+                            <div class="product-price">
+                                <span class="current-price">$24.99</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="beverages" data-tags="fresh new">
+                    <div class="product-image" style="background-image: url('assets/images/cold.png')">
+                        <div class="product-badges">
+                            <span class="product-badge new">New</span>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn" title="Quick View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="quick-btn" title="Compare">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Beverages</div>
+                        <h3>Cold-Pressed Green Juice</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">(34 reviews)</span>
+                        </div>
+                        <p class="product-description">Nutrient-packed green juice made from kale, spinach, cucumber, and apple. Cold-pressed to preserve maximum vitamins and minerals.</p>
+                        <div class="product-price-section">
+                            <div class="product-price">
+                                <span class="current-price">$12.99</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="bakery" data-tags="fresh">
+                    <div class="product-image" style="background-image: url('assets/images/bread.png')">
+                        <div class="product-badges">
+                            <span class="product-badge">Fresh</span>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn" title="Quick View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="quick-btn" title="Compare">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Fresh Bakery</div>
+                        <h3>Artisan Sourdough Bread</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">(67 reviews)</span>
+                        </div>
+                        <p class="product-description">Traditional sourdough bread with a perfectly crispy crust and soft, tangy interior. Made with natural fermentation process.</p>
+                        <div class="product-price-section">
+                            <div class="product-price">
+                                <span class="current-price">$8.99</span>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="dairy" data-tags="organic premium">
+                    <div class="product-image" style="background-image: url('assets/images/yogurt.png')">
+                        <div class="product-badges">
+                            <span class="product-badge">Organic</span>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn" title="Quick View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="quick-btn" title="Compare">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Dairy Products</div>
+                        <h3>Organic Greek Yogurt</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-text">(89 reviews)</span>
+                        </div>
+                        <p class="product-description">Creamy, protein-rich Greek yogurt made from organic milk. Perfect for breakfast, snacks, or cooking applications.</p>
+                        <div class="product-price-section">
+                            <div class="product-price">
+                                <span class="current-price">$6.99</span>
+                                <span class="original-price">$8.99</span>
+                            </div>
+                            <span class="discount">22% OFF</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="beverages" data-tags="premium sale">
+                    <div class="product-image" style="background-image: url('assets/images/tea.png')">
+                        <div class="product-badges">
+                            <span class="product-badge sale">Sale</span>
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn" title="Quick View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="quick-btn" title="Compare">
+                                <i class="fas fa-exchange-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Premium Beverages</div>
+                        <h3>Herbal Tea Collection</h3>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">(76 reviews)</span>
+                        </div>
+                        <p class="product-description">Premium collection of 12 different herbal teas including chamomile, peppermint, and exotic blends from around the world.</p>
+                        <div class="product-price-section">
+                            <div class="product-price">
+                                <span class="current-price">$18.99</span>
+                                <span class="original-price">$24.99</span>
+                            </div>
+                            <span class="discount">24% OFF</span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="updateQuantity(this, -1)">-</button>
+                                <input type="number" class="qty-input" value="1" min="1">
+                                <button class="qty-btn" onclick="updateQuantity(this, 1)">+</button>
+                            </div>
+                            <button class="add-to-cart">
+                                <i class="fas fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <h3>No products found</h3>
+                <p>Try adjusting your filters or search terms</p>
+                <button class="btn-primary" onclick="clearFilters()">Clear All Filters</button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                    Previous
+                </button>
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">4</button>
+                <button class="pagination-btn">...</button>
+                <button class="pagination-btn">12</button>
+                <button class="pagination-btn">
+                    Next
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Cairo, Giza</p>
+                <p><i class="fas fa-phone"></i> +201234567890</p>
+                <p><i class="fas fa-envelope"></i> str@fnbdeluxe.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Sun: 8:00 AM - 10:00 PM</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="products.html">Products</a></p>
+                <p><a href="about.html">About Us</a></p>
+                <p><a href="contact.html">Contact</a></p>
+                <p><a href="#">Privacy Policy</a></p>
+                <p><a href="#">Terms of Service</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <p><a href="#">Fresh Produce</a></p>
+                <p><a href="#">Artisan Beverages</a></p>
+                <p><a href="#">Gourmet Foods</a></p>
+                <p><a href="#">Organic Selection</a></p>
+                <p><a href="#">Specialty Items</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <p>Stay connected for the latest updates and exclusive offers</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 F&B Deluxe. All rights reserved. Premium food and beverages delivered with excellence.</p>
+        </div>
+    </footer>
+    <script src="js/products.js"></script>
+</body>
+</html>
